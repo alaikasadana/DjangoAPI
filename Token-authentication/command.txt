@@ -1,0 +1,18 @@
+
+>>> from django.contrib.auth.models import User
+>>> u_names = User.object.all()
+
+>>> u_names = User.objects.all()
+>>> for i in u_names:
+...       print(i)
+...
+admin
+alaika
+shakti
+>>> user_shakti = User.objects.get(id=3)
+>>> user_shakti
+<User: shakti>
+>>> from rest_framework.authtoken.models import Token
+>>> token = Token.objects.create(user=user_shakti)
+>>> print(token.key)
+d91cf3e0f87f0ef494fc0804999415d9f068d490
