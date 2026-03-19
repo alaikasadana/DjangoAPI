@@ -2,7 +2,7 @@
 
 from django.db import models
 
-class Cart(models.Model):
+class Product(models.Model):
     name = models.CharField(max_length=100)
     description = models.TextField()
     color = models.CharField(max_length=50)

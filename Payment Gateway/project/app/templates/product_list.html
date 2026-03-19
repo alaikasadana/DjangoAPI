@@ -1,0 +1,17 @@
+<h1>All Products</h1>
+
+<a href="/add-product/">Add New Product</a>
+
+{% for product in products %}
+  <div style="border:1px solid black; margin:10px; padding:10px;">
+    <h3>{{ product.name }}</h3>
+    <p>{{ product.description }}</p>
+    <p>Color: {{ product.color }}</p>
+    <p>Price: ₹{{ product.price }}</p>
+    <p>Category: {{ product.category }}</p>
+
+    <a href="{% url 'add_to_cart' product.id %}">
+      Add to Cart
+    </a>
+  </div>
+{% endfor %}

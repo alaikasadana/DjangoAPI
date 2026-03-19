@@ -1,0 +1,12 @@
+<h1>Your Cart 🛒</h1>
+
+{% for p in products %}
+  <div style="border:1px solid black; margin:10px; padding:10px;">
+    <h3>{{ p.name }}</h3>
+    <p>Price: ₹{{ p.price }}</p>
+    <p>Quantity: {{ p.qty }}</p>
+    <p>Total: ₹{{ p.total_price }}</p>
+  </div>
+{% endfor %}
+
+<h2>Total: ₹{{ total }}</h2>
