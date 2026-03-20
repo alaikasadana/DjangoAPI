@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-900 text-white flex justify-center items-center h-screen">
+
+<div class="bg-gray-800 p-8 rounded-2xl shadow text-center w-[400px]">
+
+    <h2 class="text-2xl font-bold mb-4">Checkout</h2>
+
+    <h3 class="text-lg">{{ product.name }}</h3>
+    <p class="text-purple-400 text-xl mt-2">₹{{ product.price }}</p>
+
+    <button id="pay-btn"
+        class="mt-5 w-full bg-purple-600 hover:bg-purple-700 p-2 rounded font-semibold">
+        Pay Now
+    </button>
+
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+var options = {
+    "key": "{{ razorpay_key }}",
+    "amount": "{{ amount }}",
+    "currency": "INR",
+    "name": "MyStore",
+    "description": "{{ product.name }}",
+    "order_id": "{{ order_id }}",
+
+    "handler": function (response){
+        alert("Payment Successful!");
+        window.location.href = "/";
+    },
+
+    "theme": {
+        "color": "#7c3aed"
+    }
+};
+
+var rzp = new Razorpay(options);
+
+document.getElementById('pay-btn').onclick = function(e){
+    rzp.open();
+    e.preventDefault();
+}
+</script>
+
+</body>
+</html>
